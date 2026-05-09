@@ -1,1 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <title>Radar Wisp | Internet de Alta Velocidade em Anápolis</title>
+  <meta name="description" content="Radar Wisp LTDA - Provedor de internet banda larga em Anápolis e região. Conexão estável, suporte local e planos para sua casa ou empresa.">
+  
+  <!-- Favicon dinâmico (ícone de radar/wifi) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230B1D3A' stroke='%2300D4FF' stroke-width='4'/%3E%3Cpath d='M50 15 L54 35 L70 36 L57 50 L62 68 L50 56 L38 68 L43 50 L30 36 L46 35 Z' fill='%2300E5A0' /%3E%3Ccircle cx='50' cy='50' r='10' fill='%2300D4FF' opacity='0.8'/%3E%3Cpath d='M50 10 L53 28 L65 29 L55 40 L59 53 L50 45 L41 53 L45 40 L35 29 L47 28 Z' fill='none' stroke='%2300E5A0' stroke-width='2' opacity='0.6'/%3E%3C/svg%3E">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: #f4f7fc;
+      color: #1e2b3c;
+      scroll-behavior: smooth;
+    }
+    :root {
+      --radar-dark: #0B1D3A;
+      --radar-blue: #0A6EFF;
+      --radar-cyan: #00D4FF;
+      --radar-green: #00E5A0;
+      --radar-yellow: #FFB000;
+      --bs-body-bg: #f8fafd;
+    }
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: var(--radar-cyan) !important;
+      letter-spacing: -0.5px;
+    }
+    .navbar-brand i {
+      color: var(--radar-green);
+      font-size: 1.8rem;
+      margin-right: 6px;
+    }
+    .navbar {
+      background: rgba(11, 29, 58, 0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      padding: 0.8rem 1rem;
+    }
+    .navbar .nav-link {
+      color: rgba(255,255,255,0.8) !important;
+      font-weight: 500;
+      margin: 0 6px;
+      transition: 0.2s;
+    }
+    .navbar .nav-link:hover,
+    .navbar .nav-link.active {
+      color: #00E5A0 !important;
+    }
+    .btn-light-custom {
+      background: white;
+      color: var(--radar-dark);
+      border-radius: 30px;
+      font-weight: 600;
+      padding: 8px 22px;
+      border: none;
+      transition: 0.3s;
+    }
+    .btn-light-custom:hover {
+      background: var(--radar-green);
+      color: #0B1D3A;
+    }
+    .hero-section {
+      background: linear-gradient(135deg, #0B1D3A 0%, #0A2F5A 100%);
+      padding: 6rem 0 5rem;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle at 30% 30%, rgba(0,212,255,0.15), transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-title {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .highlight {
+      color: #00E5A0;
+    }
+    .icon-badge {
+      background: rgba(255,255,255,0.08);
+      border-radius: 50px;
+      padding: 0.6rem 1.4rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0.5rem;
+      font-weight: 500;
+      backdrop-filter: blur(8px);
+    }
+    .feature-card {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+      border: 1px solid rgba(0,0,0,0.03);
+      transition: 0.25s;
+      text-align: center;
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 35px rgba(10, 110, 255, 0.12);
+      border-color: rgba(0, 212, 255, 0.3);
+    }
+    .feature-card i {
+      font-size: 2.8rem;
+      color: var(--radar-blue);
+      margin-bottom: 1.2rem;
+    }
+    .info-box {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.04);
+    }
+    footer {
+      background: #0B1D3A;
+      color: #ccdbe9;
+    }
+    .btn-success {
+      background: var(--radar-green);
+      border: none;
+      font-weight: 600;
+      border-radius: 30px;
+      padding: 12px 28px;
+      color: #0B1D3A;
+    }
+    .btn-success:hover {
+      background: #00cf90;
+    }
+    .text-radar {
+      color: var(--radar-cyan);
+    }
+    .border-radar {
+      border-left: 4px solid var(--radar-green);
+    }
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
 
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <i class="bi bi-router"></i> Radar<span class="text-white">Wisp</span>
+    </a>
+    <button class="navbar-toggler text-white border-light" type="button" data-bs-toggle="collapse" data-bs-target="#navRadar" aria-controls="navRadar" aria-expanded="false" aria-label="Menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navRadar">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+        <li class="nav-item"><a class="nav-link active" href="#inicio">Início</a></li>
+        <li class="nav-item"><a class="nav-link" href="#servicos">Serviços</a></li>
+        <li class="nav-item"><a class="nav-link" href="#sobre">Sobre nós</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+        <li class="nav-item ms-2"><a class="btn btn-light-custom" href="tel:+556233265064"><i class="bi bi-telephone-fill me-1"></i> (62) 3326-5064</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="inicio" class="hero-section d-flex align-items-center">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <span class="icon-badge mb-3"><i class="bi bi-wifi"></i> Internet 100% fibra óptica</span>
+        <h1 class="hero-title mt-3">Conecte-se com <span class="highlight">velocidade</span> e <span class="highlight">estabilidade</span></h1>
+        <p class="lead mt-3 mb-4 opacity-90">Radar Wisp é sinônimo de internet de alta performance em Anápolis e região. Planos residenciais e empresariais com suporte técnico local que entende sua necessidade.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="#contato" class="btn btn-success btn-lg"><i class="bi bi-whatsapp me-2"></i>Assinar agora</a>
+          <a href="#servicos" class="btn btn-outline-light btn-lg rounded-pill"><i class="bi bi-speedometer2 me-2"></i>Ver planos</a>
+        </div>
+        <div class="d-flex flex-wrap mt-4 text-white-50">
+          <span class="me-3"><i class="bi bi-check-circle-fill text-success me-1"></i> Suporte 24h</span>
+          <span class="me-3"><i class="bi bi-check-circle-fill text-success me-1"></i> Instalação rápida</span>
+          <span><i class="bi bi-check-circle-fill text-success me-1"></i> Sem fidelidade</span>
+        </div>
+      </div>
+      <div class="col-lg-5 text-center d-none d-lg-block">
+        <i class="bi bi-broadcast" style="font-size: 14rem; color: rgba(0,212,255,0.25);"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Ícones e diferenciais -->
+<section id="servicos" class="py-5 bg-white">
+  <div class="container text-center mb-5">
+    <h2 class="fw-bold">Por que escolher a <span class="text-radar">Radar Wisp?</span></h2>
+    <p class="text-muted">Tecnologia de ponta com atendimento humano.</p>
+  </div>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="feature-card h-100">
+          <i class="bi bi-lightning-charge-fill"></i>
+          <h4>Ultravelocidade</h4>
+          <p>Planos de até 600 Mega com latência ultrabaixa para games, streaming e home office.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card h-100">
+          <i class="bi bi-shield-check"></i>
+          <h4>Rede Protegida</h4>
+          <p>Monitoramento 24/7 e roteador Wi-Fi 6 com segurança avançada incluso.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card h-100">
+          <i class="bi bi-headset"></i>
+          <h4>Suporte Local</h4>
+          <p>Equipe em Anápolis pronta para atender. Nada de robôs, fale com gente daqui.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Frase de impacto / Sobre a empresa -->
+<section id="sobre" class="py-5" style="background: #f4f7fc;">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 mb-4">
+        <span class="badge bg-primary rounded-pill px-3 py-2 mb-3"><i class="bi bi-building me-1"></i> Desde 2008</span>
+        <h2 class="fw-bold mb-3">Radar Wisp LTDA</h2>
+        <p class="fs-5 text-secondary">"Levamos conexão de qualidade para quem vive e trabalha em Anápolis. Nossa missão é transformar a internet em uma experiência sem interrupções."</p>
+        <div class="border-radar ps-4 my-4">
+          <p class="fst-italic mb-0" style="color: #0B1D3A;">🧭 <strong>Radar Wisp</strong> — O provedor que enxerga além, conectando você ao futuro.</p>
+        </div>
+        <ul class="list-unstyled">
+          <li class="mb-2"><i class="bi bi-calendar-check text-success me-2"></i> <strong>Ativa desde:</strong> 29/07/2008</li>
+          <li class="mb-2"><i class="bi bi-geo-alt-fill text-success me-2"></i> <strong>Bairro:</strong> Boa Vista, Anápolis - GO</li>
+          <li><i class="bi bi-file-text text-success me-2"></i> <strong>CNPJ:</strong> 10.242.083/0001-89</li>
+        </ul>
+      </div>
+      <div class="col-lg-6">
+        <div class="info-box">
+          <div class="d-flex align-items-center mb-4">
+            <i class="bi bi-quote fs-1 text-primary opacity-50 me-3"></i>
+            <h4 class="fw-semibold mb-0">Compromisso Radar</h4>
+          </div>
+          <p>• Internet estável com rota dedicada.<br>
+             • Atendimento pessoal na região.<br>
+             • Planos acessíveis para residência e comércio.<br>
+             • Tecnologia Wi-Fi de última geração.</p>
+          <hr>
+          <p class="mb-0"><i class="bi bi-pin-map-fill me-2 text-success"></i> Rua Espanha, SN - Boa Vista, Anápolis/GO <br> CEP: 75083-160</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contato e rodapé -->
+<footer id="contato" class="pt-5 pb-4">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-5">
+        <h3 class="text-white fw-bold"><i class="bi bi-router me-2"></i>Radar Wisp</h3>
+        <p class="mt-2">Provedor de internet banda larga.<br>Razão Social: Radar Wisp LTDA<br>Nome Fantasia: Radar Wisp LTDA</p>
+        <p><i class="bi bi-telephone-fill me-2 text-radar"></i> <a href="tel:+556233265064" class="text-white text-decoration-none">(62) 3326-5064</a></p>
+      </div>
+      <div class="col-md-4">
+        <h5 class="text-uppercase text-white-50 mb-3">Links rápidos</h5>
+        <ul class="list-unstyled">
+          <li class="mb-2"><a href="#inicio" class="text-white-50 text-decoration-none">Início</a></li>
+          <li class="mb-2"><a href="#servicos" class="text-white-50 text-decoration-none">Planos e serviços</a></li>
+          <li class="mb-2"><a href="#sobre" class="text-white-50 text-decoration-none">Sobre a Radar</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h5 class="text-uppercase text-white-50 mb-3">Fale conosco</h5>
+        <p class="mb-1"><i class="bi bi-whatsapp me-2 text-success"></i> WhatsApp: (62) 3326-5064</p>
+        <p><i class="bi bi-envelope me-2"></i> contato@radarwisp.com.br</p>
+        <div class="mt-3">
+          <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i> CNPJ ativo</span>
+        </div>
+      </div>
+    </div>
+    <hr class="border-secondary my-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center">
+      <p class="mb-0 small">© 2025 Radar Wisp LTDA | 10.242.083/0001-89 | Todos os direitos reservados.</p>
+      <p class="mb-0 small">
+        <i class="bi bi-heart-fill text-danger"></i> Feito para Anápolis
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
